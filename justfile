@@ -16,11 +16,12 @@ alias t := test
 alias c := check
 set dotenv-load
 
-default_python := "3.14"
-TITLE := `uv version`
-VERSION := `uv version --short`
+default_python := "3.15"
+export TITLE := `uv version`
+export VERSION := `uv version --short`
 log := "warn"
 export JUST_LOG := log
+export HOST := "$(hostname)"
 
 @_default:
     just --list
@@ -32,8 +33,9 @@ export JUST_LOG := log
 
 # create venv, if not exists
 [group('dev')]
-@venv:
-    [ -d .venv ] || uv venv --python {{ default_python }}
+@venv *args=f"--python {{default_python}}":
+    #!/bin/bash
+    [ -d .venv ] || uv venv {{ args }}
 
 # build package
 [group('dev')]
@@ -50,14 +52,12 @@ export JUST_LOG := log
 @clean:
     #!/bin/bash
     dirs_to_clean=(
-        ".benchmarks"
         ".cache"
         ".eggs"
         ".mypy_cache"
         ".pytest_cache"
         ".ruff_cache"
         ".venv"
-        "__pycache__"
         "_build"
         "build"
         "dist"
@@ -65,8 +65,7 @@ export JUST_LOG := log
         "htmlcov"
     )
     for d in "${dirs_to_clean[@]}"; do
-        echo "Remove $d"
-        find . -type d -name "$d" -exec rm -rf {} +
+       [ -d "$d" ] && echo "removing $d" && rm -fr "$d" 
     done
     dirs_to_clean=(
         "__pycache__"
@@ -84,7 +83,6 @@ export JUST_LOG := log
         find src/mckit -type f -name "$f" -exec rm -f {} +
     done
     # pixi clean
-    coverage erase
     #pyreverse files
     find . -type f -name "*.puml" -delete
 
@@ -99,11 +97,11 @@ export JUST_LOG := log
 
 # Check style and test
 [group('dev')]
-@check: pre-commit test
+@check: prek test
 
 # Check style includeing mypy and pylint and test
 [group('dev')]
-@check-full: check ty basedpyright pyrefly pylint
+@check-full: check ty pyright pyrefly pylint
 
 # Bump project version
 [group('dev')]
@@ -114,14 +112,14 @@ export JUST_LOG := log
 # update tools
 [group('dev')]
 @up-tools:
-    pre-commit autoupdate
-    pre-commit run -a 
+    prek autoupdate
+    prek run -a 
 
 # update dependencies
 [group('dev')]
 @up:
     uv sync --upgrade --all-extras
-    pre-commit run -a 
+    prek run -a 
     pytest
 
 # show dependencies
@@ -167,13 +165,13 @@ export JUST_LOG := log
 # coverage to html
 [group('test')]
 @coverage-html:
-    uv run --no-dev --group test pytest --cov --cov-report html:htmlcov
+    -uv run --no-dev --group test pytest --cov --cov-report html:htmlcov
     open htmlcov/index.html
 
 # check correct typing at runtime
 [group('test')]
-typeguard *args:
-    @uv run --no-dev --group test --group typeguard pytest --typeguard-packages=src {{ args }}
+@typeguard *args:
+    uv run --no-dev --group test --group typeguard pytest --typeguard-packages=src {{ args }}
 
 # ruff check and format
 [group('style')]
@@ -181,10 +179,10 @@ typeguard *args:
     ruff check --fix src tests
     ruff format src tests
 
-# Run pre-commit on all files
+# Run prek on all files
 [group('style')]
-@pre-commit:
-    uv run --no-dev --group pre-commit pre-commit run --show-diff-on-failure --color=always --all-files
+@prek:
+    uv run --no-dev --group prek prek run --show-diff-on-failure --color=always --all-files
 
 # Run mypy
 [group('style')]
@@ -195,17 +193,13 @@ typeguard *args:
 @pylint:
     uv run --no-dev --group pylint pylint --recursive=y --output-format colorized src tests
 
-[group('style')]
-@pyright:
-    uv run --no-dev --group pyright pyright src tests
-
-# Lint with ty
+# Check typing with ty
 [group('style')]
 @ty:
-    uv run --no-dev --group style ty check 
+    uv run --no-dev --group ty ty check
 
 [group('style')]
-@basedpyright:
+@pyright:
     basedpyright
 
 [group('style')]
@@ -215,12 +209,12 @@ typeguard *args:
 # Draw UML diagrams
 [group('style')]
 @pyreverse:
-    uv run --no-dev --group lint pyreverse --project mckit-nuclides --colorized --output puml --output-directory .pyreverse --ignore data --source-roots src/**/*.py
+    uv run --no-dev --group pylint pyreverse --project xoypact --colorized --output puml --output-directory .pyreverse --ignore data --source-roots src/**/*.py
 
 # Find code duplicates
 [group('style')]
 @symilar:
-    uv run --no-dev --group lint symilar src/**/*.py
+    uv run --no-dev --group pylint symilar src/**/*.py
 
 # Check rst-texts
 [group('docs')]

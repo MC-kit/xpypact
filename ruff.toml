@@ -2,6 +2,7 @@ target-version = "py312"
 line-length = 100
 src = [ "src", "tests" ]
 exclude = [
+  "*.egg-info",
   ".cache",
   ".direnv",
   ".eggs",
@@ -35,7 +36,7 @@ exclude = [
 select = [ "ALL" ]
 ignore = [
   "COM812",
-  "CPY001",  # Missing copyright notice at top of file
+  "CPY001", # Missing copyright notice at top of file
   "D203",
   "D211",
   "D213",

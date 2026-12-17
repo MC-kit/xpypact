@@ -1,0 +1,140 @@
+# Configuration file for `prek`, a git hook framework written in Rust.
+# See https://prek.j178.dev for more information.
+#:schema https://www.schemastore.org/prek.json
+
+[[repos]]
+repo = "builtin"
+
+[[repos.hooks]]
+id = "check-added-large-files"
+exclude = "(uv|pixi).lock"
+
+[[repos.hooks]]
+id = "check-case-conflict"
+
+[[repos.hooks]]
+id = "check-executables-have-shebangs"
+
+[[repos.hooks]]
+id = "check-illegal-windows-names"
+
+[[repos.hooks]]
+id = "check-json"
+
+[[repos.hooks]]
+id = "check-merge-conflict"
+exclude = '\.rst$'
+
+[[repos.hooks]]
+id = "check-shebang-scripts-are-executable"
+
+[[repos.hooks]]
+id = "check-toml"
+
+[[repos.hooks]]
+id = "check-yaml"
+
+[[repos.hooks]]
+id = "destroyed-symlinks"
+
+[[repos.hooks]]
+id = "detect-private-key"
+
+[[repos.hooks]]
+id = "mixed-line-ending"
+
+[[repos.hooks]]
+id = "pretty-format-json"
+args = ["--autofix", "--no-ensure-ascii", "--no-sort-keys"]
+exclude = 'data|\.ipynb$'
+
+[[repos]]
+repo = "https://github.com/astral-sh/ty-pre-commit"
+rev = "v0.0.112" # ty version.
+
+[[repos.hooks]]
+id = "ty"
+always_run = false
+
+[[repos]]
+repo = "https://github.com/pre-commit/pre-commit-hooks"
+rev = "v6.0.0"
+
+[[repos.hooks]]
+id = "check-ast"
+# exclude = "notebooks"
+
+[[repos.hooks]]
+id = "debug-statements"
+# exclude = "notebooks"
+
+[[repos.hooks]]
+id = "name-tests-test"
+# exclude = "common.py|help*.*py"
+args = ["--pytest-test-first"]
+
+[[repos]]
+repo = "https://github.com/python-jsonschema/check-jsonschema"
+rev = "0.37.4"
+
+[[repos.hooks]]
+id = "check-dependabot"
+
+[[repos.hooks]]
+id = "check-github-workflows"
+args = ["--verbose"]
+
+[[repos.hooks]]
+id = "check-readthedocs"
+
+[[repos]]
+repo = "https://github.com/tox-dev/pyproject-fmt"
+rev = "v2.26.0"
+
+[[repos.hooks]]
+id = "pyproject-fmt"
+
+[[repos]]
+repo = "https://github.com/fredrikaverpil/creosote"
+rev = "v5.2.0"
+
+[[repos.hooks]]
+id = "creosote"
+
+[[repos]]
+repo = "https://github.com/astral-sh/uv-pre-commit"
+rev = "0.12.1"
+
+[[repos.hooks]]
+id = "uv-lock"
+
+[[repos]]
+repo = "https://github.com/astral-sh/ruff-pre-commit"
+rev = "v0.16.1"
+
+[[repos.hooks]]
+id = "ruff-check"
+# exclude = "^notebooks|^extern"
+
+[[repos.hooks]]
+id = "ruff-format"
+stage_fixed = true
+# exclude = "^notebooks|^extern|ipynb$"
+
+[[repos]]
+repo = "https://github.com/shellcheck-py/shellcheck-py"
+rev = "v0.11.0.1"
+
+[[repos.hooks]]
+id = "shellcheck"
+args = ["--external-sources"]
+stages = ["manual"]
+
+[[repos]]
+repo = "meta"
+
+[[repos.hooks]]
+id = "check-hooks-apply"
+
+[[repos.hooks]]
+id = "check-useless-excludes"

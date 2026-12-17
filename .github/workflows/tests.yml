@@ -39,7 +39,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  DEFAULT_PYTHON: "3.13"
+  DEFAULT_PYTHON: "3.14"
   UV_LINK_MODE: "copy"
   UV_LOCKED: 1
 
@@ -52,19 +52,11 @@ jobs:
     steps:
       - name: ✅ Check out the repository
         uses: actions/checkout@v7
-
-      - name: 📦 Install uv
-        uses: astral-sh/setup-uv@v7
         with:
-          python-version: ${{ env.DEFAULT_PYTHON }}
-          enable-cache: true
-          cache-dependency-glob: |
-            **/uv.lock
-            **/pyproject.toml      
-      
-      - name: Run pre commit checks
-        run: |
-          uv run --no-dev --group pre-commit pre-commit run --show-diff-on-failure --color=always --all-files
+          persist-credentials: false
+
+      - name: prek
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
 
   
   typing:
@@ -109,7 +101,7 @@ jobs:
           enable-cache: true
           cache-dependency-glob: |
             **/uv.lock
-            **/pyproject.toml      
+            **/pyproject.toml
 
       - name: 🐍 Install the project
         run: |
@@ -123,6 +115,7 @@ jobs:
   tests:
     name: "Python ${{ matrix.python-version }} on ${{ matrix.os }}"
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
@@ -131,12 +124,24 @@ jobs:
           - 3.12
           - 3.13
           - 3.14
-          - 3.14+freethreaded
+          # - 3.14+freethreaded   # wait for duckdb wheel for freethreaded
           - 3.15
-          - 3.15+freethreaded
-        include: 
+          # - 3.15+freethreaded
+        experimental: [ false ]
+        include:
           - os: windows-latest
-            python-version: '3.14'  # Windows runner is too slow
+            python-version: '3.15'
+            experimental: false
+          - os: macos-26-intel
+            python-version: '3.15'
+            experimental: true
+          # - os: macos-15
+          #   python-version: '3.15'  # macos-15 and ...-latest runners are almost not available
+          #   experimental: true
+          # for 3.16 wait for pyarrow
+          # - os: ubuntu-latest  # check python 3.16 (only on ubuntu)
+          #   python-version: '3.16'
+          #   experimental: true
 
     steps:
 
@@ -152,7 +157,7 @@ jobs:
           enable-cache: true
           cache-dependency-glob: |
             **/uv.lock
-            **/pyproject.toml      
+            **/pyproject.toml
 
       - name: 🐍 Install the project
         run: uv sync --all-extras --no-dev --group test

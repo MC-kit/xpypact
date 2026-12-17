@@ -4,7 +4,7 @@ requires = [ "uv-build>=0.13,<0.14" ]
 
 [project]
 name = "xpypact"
-version = "0.13.2"
+version = "0.13.4"
 description = "Python workflow framework for FISPACT."
 readme = "README.rst"
 keywords = [ "activation", "duckdb", "FISPACT", "nuclide", "polars" ]
@@ -21,7 +21,6 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
-  # "Programming Language :: Python :: 3.15",  # TODO @dvp: wait for duckdb wheels
   "Topic :: Scientific/Engineering :: Physics",
 ]
 dependencies = [
@@ -45,9 +44,7 @@ dev = [ { include-group = "style" }, { include-group = "test" } ]
 test = [
   "pytest>=9",
   "pytest-cov>=7.1",
-  # "pytest-durations>=1.5",
   "pytest-mock>=3.15",
-  # "pytest-xdist[psutil]>=3.8",
   "xdoctest>=1.3",
 ]
 docs = [
@@ -66,12 +63,10 @@ analyze = [
   "sqlglot>=30",
 ]
 mypy = [ "mypy>=1.2", "pep8-naming>=0.12.1", "types-setuptools>=80.9.0.20250529" ]
-pre_commit = [
-  "pre-commit>=4.3",
-  { include-group = "sql" },
+prek = [
+  "prek>=0.5.12",
 ]
 pylint = [ "pylint", "pylint-per-file-ignores>=3.2.1" ]
-pyright = [ "pyright>=1.1.406" ]
 ruff = [ "ruff>=0.0.259" ]
 sql = [
   "sqlfluff>=3.4.1",
@@ -80,11 +75,11 @@ style = [
   "basedpyright>=1.39.9",
   "pyrefly>=1.1.1",
   { include-group = "mypy" },
-  { include-group = "pre_commit" },
+  { include-group = "prek" },
   { include-group = "pylint" },
-  { include-group = "pyright" },
   { include-group = "ruff" },
   { include-group = "sql" },
+  { include-group = "ty" },
 ]
 ty = [ "ty>=0.0.84" ]
 typeguard = [ "typeguard>=4.5" ]
