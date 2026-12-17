@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
 
       - name: prek
-        uses: j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3 # v3.1.1
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
 
   
   typing:
@@ -134,11 +134,11 @@ jobs:
             experimental: false
           - os: macos-26-intel
             python-version: '3.15'
-            experimental: false
-          - os: macos-latest
-            python-version: '3.15'  # macos-latest runner is often not available
             experimental: true
-          - os: ubuntu-latest
+          # - os: macos-15
+          #   python-version: '3.15'  # macos-15 and ...-latest runners are almost not available
+          #   experimental: true
+          - os: ubuntu-latest  # check python 3.16 (only on ubuntu)
             python-version: '3.16'
             experimental: true
 
