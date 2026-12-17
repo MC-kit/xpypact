@@ -5,4 +5,4 @@ include = [ "src", "tests" ]
 output-format = "concise"
 
 [rules]
-unresolved-import = "ignore"
+import-not-found = "ignore"
