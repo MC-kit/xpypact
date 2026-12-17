@@ -124,9 +124,9 @@ jobs:
           - 3.12
           - 3.13
           - 3.14
-          - 3.14+freethreaded
+          # - 3.14+freethreaded   # wait for duckdb wheel for freethreaded
           - 3.15
-          - 3.15+freethreaded
+          # - 3.15+freethreaded
         experimental: [ false ]
         include:
           - os: windows-latest
