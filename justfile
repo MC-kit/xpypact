@@ -112,13 +112,13 @@ export HOST := "$(hostname)"
 # update tools
 [group('dev')]
 @up-tools:
-    prek autoupdate
-    prek run -a 
+    uv run --group prek prek autoupdate
+    uv run --group prek prek run -a 
 
 # update dependencies
 [group('dev')]
 @up:
-    uv sync --upgrade --all-extras
+    uv sync --upgrade --all-extras --dev 
     prek run -a 
     pytest
 
@@ -209,7 +209,7 @@ export HOST := "$(hostname)"
 # Draw UML diagrams
 [group('style')]
 @pyreverse:
-    uv run --no-dev --group pylint pyreverse --project xoypact --colorized --output puml --output-directory .pyreverse --ignore data --source-roots src/**/*.py
+    uv run --no-dev --group pylint pyreverse --project xpypact --colorized --output puml --output-directory .pyreverse --ignore data --source-roots src/**/*.py
 
 # Find code duplicates
 [group('style')]

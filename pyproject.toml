@@ -1,6 +1,6 @@
 [build-system]
 build-backend = "uv_build"
-requires = [ "uv-build>=0.13,<0.14" ]
+requires = [ "uv-build>=0.14,<0.15" ]
 
 [project]
 name = "xpypact"
@@ -27,7 +27,7 @@ dependencies = [
   "duckdb>=1",
   "mckit-nuclides>=0.3.2",
   "msgspec>=0.19",
-  "numpy>=2.4",
+  "numpy>=2.5",
   "polars[numpy,pyarrow]>=2",
 ]
 [[project.authors]]
@@ -109,30 +109,30 @@ module = [
 ]
 ignore_missing_imports = true
 
+[tool.coverage.run]
+source = [ "src" ]
+omit = [ "**/__init__.py", "tools/*.py" ]
+branch = true
+parallel = true
 [tool.coverage.paths]
 source = [ "src" ]
 [tool.coverage.report]
+fail_under = 100
+omit = [ "**/__init__.py", "**/types.py"]
 exclude_lines = [
   "def __repr__",
   "if __name__ == .__main__.:",
   "if 0:",
-  "if TYPE_CHECKING:",
   "if self.debug",
+  "if TYPE_CHECKING:",
   "pragma: no cover",
   "raise AssertionError",
   "raise NotImplementedError",
 ]
-fail_under = 100
-ignore_errors = true
-omit = [ "**/__init__.py", "**/types.py", "*_tab.py" ]
-show_missing = true
 skip_covered = true
+show_missing = true
 sort = "Cover"
-[tool.coverage.run]
-branch = true
-omit = [ "**/__init__.py", "*_tab.py", "tools/*.py" ]
-parallel = true
-source = [ "src" ]
+ignore_errors = true
 
 [tool.marimo.runtime]
 pythonpath = [ "notebooks", "notebooks/nb_common" ]
