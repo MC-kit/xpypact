@@ -118,7 +118,7 @@ parallel = true
 source = [ "src" ]
 [tool.coverage.report]
 fail_under = 100
-omit = [ "**/__init__.py", "**/types.py"]
+omit = [ "**/__init__.py", "**/types.py" ]
 exclude_lines = [
   "def __repr__",
   "if __name__ == .__main__.:",

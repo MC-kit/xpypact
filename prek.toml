@@ -46,7 +46,7 @@ id = "mixed-line-ending"
 [[repos.hooks]]
 id = "pretty-format-json"
 args = ["--autofix", "--no-ensure-ascii", "--no-sort-keys"]
-# exclude = 'data'
+exclude = 'data'
 
 [[repos]]
 repo = "https://github.com/astral-sh/ty-pre-commit"
